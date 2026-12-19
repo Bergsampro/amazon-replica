@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop category - Amazon.in</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="localization.js" defer></script>
+  <script src="cart.js" defer></script>
+  <script src="account.js" defer></script>
+  <script src="category.js" defer></script>
+  <script src="settings.js" defer></script>
+</head>
+<body class="category-page">
+  <header class="category-header">
+    <a class="logo" href="index.html" aria-label="Amazon home">amazon<span>.in</span></a>
+    <a class="language" href="category.html?section=language"><span id="country-flag">🇮🇳</span> <span id="language-code">EN</span></a>
+    <a class="category-account-link" href="category.html?section=account">Hello, <span class="account-name">sign in</span></a>
+    <a class="cart" href="category.html?section=cart" aria-label="Cart">
+      🛒 <span class="cart-count" id="cart-count">0</span> <strong>Cart</strong>
+    </a>
+    <a class="category-home-link" href="index.html">← Back to homepage</a>
+  </header>
+
+  <main class="category-main">
+    <p class="category-breadcrumb"><a href="index.html">Home</a> / <span id="category-breadcrumb">Deals</span></p>
+    <section class="category-banner">
+      <p>Explore Amazon.in</p>
+      <h1 id="category-title">Today's Deals</h1>
+      <p id="category-description"></p>
+    </section>
+
+    <div class="category-results" id="category-results">
+      <h2>Popular picks</h2>
+      <p id="category-count"></p>
+    </div>
+    <p class="cart-total" id="cart-total" hidden></p>
+    <section class="category-grid" id="category-products" aria-label="Category products"></section>
+    <section class="product-detail-panel" id="product-detail-panel" hidden>
+      <div class="product-detail-layout">
+        <div class="product-detail-photo">
+          <img id="product-detail-image" src="" alt="">
+        </div>
+        <div class="product-detail-info">
+          <p id="product-detail-category"></p>
+          <h2 id="product-detail-name"></h2>
+          <p class="product-detail-rating"><span id="product-detail-stars"></span> <span id="product-detail-rating"></span> · <a href="#product-reviews" id="product-review-count"></a></p>
+          <strong id="product-detail-price"></strong>
+          <p id="product-detail-description"></p>
+          <button class="add-to-cart-button" id="product-detail-add" type="button" data-cart-action="add">Add to cart</button>
+        </div>
+      </div>
+      <p class="product-photo-note">Product photo is illustrative and may not show the exact item. Demo reviews are sample content, not verified customer reviews. Photos from <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash</a>.</p>
+      <section class="product-reviews" id="product-reviews">
+        <h2>Customer reviews <span>(demo samples)</span></h2>
+        <div id="product-review-list"></div>
+      </section>
+      <section class="related-products">
+        <h2>Related products</h2>
+        <div class="related-product-grid" id="related-product-grid"></div>
+      </section>
+    </section>
+    <p class="product-not-found" id="product-not-found" hidden>Sorry, this product is not available in the demo catalog. <a href="index.html">Browse the homepage</a>.</p>
+    <section class="account-panel" id="account-panel" hidden>
+      <h2>Sign in</h2>
+      <p>Demo sign-in only. Any name and password will work. Your password is never saved or sent.</p>
+      <form id="login-form">
+        <label for="login-name">Name</label>
+        <input id="login-name" name="name" type="text" autocomplete="name" required>
+        <label for="login-password">Password</label>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+        <button class="add-to-cart-button" type="submit">Sign in</button>
+      </form>
+      <p id="login-message" aria-live="polite"></p>
+      <button class="remove-from-cart-button" id="sign-out-button" type="button" data-sign-out hidden>Sign out</button>
+    </section>
+    <section class="settings-panel" id="settings-panel" hidden>
+      <h2>Appearance</h2>
+      <p>Choose the look you prefer. Your choice is saved in this browser.</p>
+      <div class="theme-options" role="group" aria-label="Website theme">
+        <button class="theme-button" type="button" data-theme-choice="light">Light theme</button>
+        <button class="theme-button" type="button" data-theme-choice="dark">Dark theme</button>
+      </div>
+
+      <h2>Account &amp; sign-in</h2>
+      <p id="settings-account-status"></p>
+      <a class="settings-link" href="category.html?section=account">Manage demo account</a>
+      <button class="remove-from-cart-button settings-sign-out" type="button" data-sign-out hidden>Sign out</button>
+
+      <h2>Privacy &amp; security</h2>
+      <p>This demo stores your display name, cart, theme, language and country only in this browser. Your password is never saved or sent to a server.</p>
+      <button class="remove-from-cart-button" id="clear-demo-data" type="button">Clear saved demo data</button>
+      <p id="settings-message" aria-live="polite"></p>
+    </section>
+    <section class="language-panel" id="language-panel" hidden>
+      <h2>Language and Country/Region</h2>
+      <p>Choose your display language and shopping country. Your choices are saved in this browser.</p>
+      <label for="site-language">Language</label>
+      <select id="site-language">
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="ta">தமிழ்</option>
+      </select>
+      <label for="site-country">Country/Region</label>
+      <select id="site-country">
+        <option value="IN">India</option>
+        <option value="US">United States</option>
+        <option value="GB">United Kingdom</option>
+      </select>
+      <p>Prices outside India use a fixed demo exchange rate, not live currency rates.</p>
+      <button class="add-to-cart-button" id="save-locale" type="button">Apply preferences</button>
+      <p id="locale-message" aria-live="polite"></p>
+    </section>
+    <section class="language-panel" id="delivery-panel" hidden>
+      <h2>Current delivery location</h2>
+      <p id="delivery-page-location">Chennai 600119</p>
+      <p>Change your selected country/region from language settings.</p>
+      <a class="settings-link" href="category.html?section=language">Change country/region</a>
+    </section>
+
+    <nav class="browse-categories" aria-label="Browse other categories">
+      <h2>Browse more</h2>
+      <a href="category.html?section=mobiles">Mobiles</a>
+      <a href="category.html?section=computers">Computers</a>
+      <a href="category.html?section=electronics">Electronics</a>
+      <a href="category.html?section=beauty">Beauty &amp; Personal Care</a>
+      <a href="category.html?section=fashion">Fashion</a>
+      <a href="category.html?section=home">Home</a>
+      <a href="category.html?section=todays-deals">Today's Deals</a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <a class="back-to-top" href="#">Back to top</a>
+    <div class="footer-bottom">
+      This is a simple shopping demo. <a href="index.html">Return to the homepage</a>
+    </div>
+  </footer>
+  <div class="cart-feedback" id="cart-feedback" aria-live="polite"></div>
+</body>
+</html>

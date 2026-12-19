@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon.in - Online Shopping</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="localization.js" defer></script>
+  <script src="cart.js" defer></script>
+  <script src="account.js" defer></script>
+  <script src="settings.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <header>
+    <div class="top-bar">
+      <a class="logo" href="index.html" aria-label="Amazon home">amazon<span>.in</span></a>
+      <a class="location" href="category.html?section=delivery"><span>Delivering to</span> <span id="delivery-location">Chennai 600119</span><strong>⌖ <span>Update location</span></strong></a>
+
+      <form class="search" id="search-form">
+        <select id="search-category" aria-label="Search category">
+          <option value="all">All</option>
+          <option value="electronics">Electronics</option>
+          <option value="home">Home</option>
+          <option value="fashion">Fashion</option>
+        </select>
+        <input id="search-input" type="search" placeholder="Search Amazon.in" aria-label="Search Amazon.in">
+        <button type="submit" aria-label="Search">⌕</button>
+      </form>
+
+      <a class="language" href="category.html?section=language"><span id="country-flag">🇮🇳</span> <span id="language-code">EN</span>⌄</a>
+      <a class="account" href="category.html?section=account">Hello, <span class="account-name">sign in</span><strong>Account &amp; Lists⌄</strong></a>
+      <a class="orders" href="category.html?section=orders">Returns<strong>&amp; Orders</strong></a>
+      <a class="cart" href="category.html?section=cart" aria-label="Cart">
+        🛒 <span class="cart-count" id="cart-count">0</span> <strong>Cart</strong>
+      </a>
+    </div>
+
+    <div class="nav-container">
+      <button class="nav-scroll-button nav-scroll-left" id="nav-left" type="button" aria-label="Scroll navigation left">‹</button>
+      <nav class="nav-bar" id="main-navigation" aria-label="Main navigation">
+        <button class="all-menu-button" id="all-menu-button" type="button" aria-expanded="false" aria-controls="all-menu">☰ All</button>
+        <a href="category.html?section=amazon-pay">Amazon Pay</a>
+        <a href="category.html?section=mobiles">Mobiles</a>
+        <a href="category.html?section=todays-deals">Today's Deals</a>
+        <a href="category.html?section=coupons">Coupons</a>
+        <a href="category.html?section=flights">Flights</a>
+        <a href="category.html?section=customer-service">Customer Service</a>
+        <a href="category.html?section=bestsellers">Bestsellers</a>
+        <a href="category.html?section=audible">Audible</a>
+        <a href="category.html?section=new-releases">New Releases</a>
+        <a href="category.html?section=fashion">Fashion</a>
+        <a href="category.html?section=electronics">Electronics</a>
+        <a href="category.html?section=computers">Computers</a>
+        <a href="category.html?section=beauty">Beauty</a>
+        <a href="category.html?section=books">Books</a>
+        <a href="category.html?section=cars">Car &amp; Motorbike</a>
+        <a href="category.html?section=gift-cards">Gift Cards</a>
+      </nav>
+      <button class="nav-scroll-button nav-scroll-right" id="nav-right" type="button" aria-label="Scroll navigation right">›</button>
+    </div>
+  </header>
+
+  <div class="menu-overlay" id="menu-overlay"></div>
+  <aside class="all-menu" id="all-menu" role="dialog" aria-modal="true" aria-label="All shopping categories" aria-hidden="true">
+    <div class="all-menu-header">
+      <a href="category.html?section=account">◉ &nbsp; Hello, <span class="account-name">sign in</span></a>
+      <button class="menu-sign-out" id="menu-sign-out" type="button" data-sign-out hidden>Sign out</button>
+      <button id="close-menu-button" type="button" aria-label="Close menu">×</button>
+    </div>
+
+    <section class="menu-section">
+      <h2>Trending</h2>
+      <a href="category.html?section=bestsellers">Bestsellers</a>
+      <a href="category.html?section=new-releases">New Releases</a>
+    </section>
+
+    <section class="menu-section">
+      <h2>Digital Content and Devices</h2>
+      <a href="category.html?section=echo-alexa">Echo &amp; Alexa <span>›</span></a>
+      <a href="category.html?section=fire-tv">Fire TV <span>›</span></a>
+      <a href="category.html?section=kindle">Kindle E-Readers &amp; eBooks <span>›</span></a>
+      <a href="category.html?section=audible">Audible Audiobooks <span>›</span></a>
+      <a href="category.html?section=prime-video">Amazon Prime Video <span>›</span></a>
+      <a href="category.html?section=amazon-music">Amazon Music <span>›</span></a>
+    </section>
+
+    <section class="menu-section">
+      <h2>Shop by Category</h2>
+      <a href="category.html?section=mobiles">Mobiles, Computers <span>›</span></a>
+      <a href="category.html?section=electronics">TV, Appliances, Electronics <span>›</span></a>
+      <a href="category.html?section=fashion">Men's Fashion <span>›</span></a>
+      <a href="category.html?section=fashion">Women's Fashion <span>›</span></a>
+      <a href="category.html?section=home">Home, Kitchen, Pets <span>›</span></a>
+      <a href="category.html?section=beauty">Beauty &amp; Personal Care <span>›</span></a>
+      <a href="category.html?section=cars">Car, Motorbike, Industrial <span>›</span></a>
+      <a href="category.html?section=books">Books</a>
+      <a href="category.html?section=gift-cards">Gift Cards</a>
+    </section>
+
+    <section class="menu-section">
+      <h2>Help &amp; Settings</h2>
+      <a href="category.html?section=settings">Settings <span>›</span></a>
+      <a href="category.html?section=settings">Privacy &amp; Security <span>›</span></a>
+      <a href="category.html?section=language">Language and Country/Region <span>›</span></a>
+    </section>
+  </aside>
+
+  <main id="home">
+    <p class="search-message" id="search-message" aria-live="polite"></p>
+
+    <section class="carousel-wrap" id="featured" aria-label="Featured deals">
+      <button class="carousel-button previous" id="previous-button" type="button" aria-label="Previous deals">‹</button>
+      <div class="promotions" id="promotions">
+        <article class="promo-card" id="deal-under-499" data-search="deals under 499 fashion home">
+          <a class="promo-card-content" href="category.html?section=product&amp;id=deals-0" aria-label="View under ₹499 deal details">
+            <h1>Deals<br>under <span class="price" data-price-inr="499">₹499</span>*</h1>
+            <p>🚚 Free Delivery &nbsp; ↩ Easy Returns</p>
+            <div class="art"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="" loading="lazy"></div>
+            <p class="fine-print">Everyday finds at lovely prices</p>
+          </a>
+          <button class="save-button" type="button" aria-label="Save deal" aria-pressed="false">♡</button>
+        </article>
+
+        <article class="promo-card samsung" id="samsung-deal" data-search="samsung galaxy mobile electronics">
+          <a class="promo-card-content" href="category.html?section=product&amp;id=mobiles-3" aria-label="View smartphone deal details">
+            <h1><span class="price" data-price-inr="17999">₹17,999</span><sup>^</sup></h1>
+            <p>Galaxy M17 | Watch without any breaks</p>
+            <div class="art"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="" loading="lazy"></div>
+            <p class="fine-print">^Save extra with No Cost EMI</p>
+          </a>
+          <button class="save-button" type="button" aria-label="Save deal" aria-pressed="false">♡</button>
+        </article>
+
+        <article class="promo-card home" id="home-deal" data-search="starting 99 home decor lights">
+          <a class="promo-card-content" href="category.html?section=product&amp;id=home-2" aria-label="View home lighting deal details">
+            <h1>Starting <span class="price" data-price-inr="99">₹99</span></h1>
+            <p>Damage-free strips</p>
+            <div class="art"><img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="" loading="lazy"></div>
+            <p class="fine-print">*T&amp;C apply</p>
+          </a>
+          <button class="save-button" type="button" aria-label="Save deal" aria-pressed="false">♡</button>
+        </article>
+
+        <article class="promo-card game" id="game-deal" data-search="win 300 cashback games">
+          <a class="promo-card-content" href="category.html?section=todays-deals" aria-label="Explore today's game and cashback deals">
+            <h1>Win up to<br><span class="price" data-price-inr="300">₹300</span> back</h1>
+            <p>FUN ZONE</p>
+            <div class="art"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="" loading="lazy"></div>
+            <p class="fine-print">*T&amp;C apply</p>
+          </a>
+          <button class="save-button" type="button" aria-label="Save deal" aria-pressed="false">♡</button>
+        </article>
+
+        <article class="promo-card cycles" id="cycle-deal" data-search="cycles kids toys">
+          <a class="promo-card-content" href="category.html?section=product&amp;id=sports-0" aria-label="View bicycle deal details">
+            <h1>Min. 35% off</h1>
+            <p>Deals on adult &amp; kids cycles</p>
+            <div class="art"><img src="https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="" loading="lazy"></div>
+            <p class="fine-print">*T&amp;C apply</p>
+          </a>
+          <button class="save-button" type="button" aria-label="Save deal" aria-pressed="false">♡</button>
+        </article>
+
+        <article class="promo-card fashion" id="fashion-deal" data-search="fashion style sale">
+          <a class="promo-card-content" href="category.html?section=product&amp;id=fashion-0" aria-label="View fashion picks">
+            <h1>Everyday<br>Style Picks</h1>
+            <p>Fresh looks, great prices</p>
+            <div class="art"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="" loading="lazy"></div>
+            <p class="fine-print">Explore the latest collection</p>
+          </a>
+          <button class="save-button" type="button" aria-label="Save deal" aria-pressed="false">♡</button>
+        </article>
+      </div>
+      <button class="carousel-button next" id="next-button" type="button" aria-label="Next deals">›</button>
+    </section>
+
+    <section class="shop-sections" aria-label="Shopping categories">
+      <article class="shop-section" id="deals" data-search="under 499 fashion home more">
+        <div class="section-heading">
+          <h2>All under ₹499 | Fashion, home &amp; more</h2>
+          <a href="category.html?section=deals" aria-label="See all deals">›</a>
+        </div>
+        <div class="products">
+          <article class="product pink">
+            <a class="product-details" href="category.html?section=product&amp;id=deals-0"><span>Everyday style · <span class="price" data-price-inr="399">₹399</span></span><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="" loading="lazy"></a>
+            <button class="add-to-cart-button" type="button" data-cart-action="add" data-product-id="home-everyday-style" data-product-name="Everyday style" data-product-price="399" data-product-emoji="👚">Add to cart</button>
+          </article>
+          <article class="product">
+            <a class="product-details" href="category.html?section=product&amp;id=deals-1"><span>Home essentials · <span class="price" data-price-inr="299">₹299</span></span><img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="" loading="lazy"></a>
+            <button class="add-to-cart-button" type="button" data-cart-action="add" data-product-id="home-essentials" data-product-name="Home essentials" data-product-price="299" data-product-emoji="🪴">Add to cart</button>
+          </article>
+        </div>
+      </article>
+
+      <article class="shop-section" id="cashback" data-search="lowest prices amazon extra cashback fashion">
+        <div class="section-heading">
+          <h2 id="fashion">Lowest prices on Amazon + Extra 15% cashback</h2>
+          <a href="category.html?section=cashback" aria-label="See cashback deals">›</a>
+        </div>
+        <div class="products">
+          <article class="product yellow">
+            <a class="product-details" href="category.html?section=product&amp;id=fashion-3"><span>Festive outfits · <span class="price" data-price-inr="499">₹499</span></span><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="" loading="lazy"></a>
+            <button class="add-to-cart-button" type="button" data-cart-action="add" data-product-id="festive-outfits" data-product-name="Festive outfits" data-product-price="499" data-product-emoji="👗">Add to cart</button>
+          </article>
+          <article class="product pink">
+            <a class="product-details" href="category.html?section=product&amp;id=fashion-4"><span>Fashion finds · <span class="price" data-price-inr="699">₹699</span></span><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="" loading="lazy"></a>
+            <button class="add-to-cart-button" type="button" data-cart-action="add" data-product-id="fashion-finds" data-product-name="Fashion finds" data-product-price="699" data-product-emoji="👜">Add to cart</button>
+          </article>
+        </div>
+      </article>
+
+      <article class="shop-section" id="electronics" data-search="70 off best deals iphone accessories electronics">
+        <div class="section-heading">
+          <h2>Up to 70% off | Best deals on iPhone accessories</h2>
+          <a href="category.html?section=electronics" aria-label="See accessory deals">›</a>
+        </div>
+        <div class="products">
+          <article class="product pink">
+            <a class="product-details" href="category.html?section=product&amp;id=mobiles-1"><span>Phone cases · <span class="price" data-price-inr="299">₹299</span></span><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="" loading="lazy"></a>
+            <button class="add-to-cart-button" type="button" data-cart-action="add" data-product-id="phone-cases" data-product-name="Phone cases" data-product-price="299" data-product-emoji="📱">Add to cart</button>
+          </article>
+          <article class="product blue">
+            <a class="product-details" href="category.html?section=product&amp;id=electronics-0"><span>Headphones · <span class="price" data-price-inr="999">₹999</span></span><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="" loading="lazy"></a>
+            <button class="add-to-cart-button" type="button" data-cart-action="add" data-product-id="headphones" data-product-name="Headphones" data-product-price="999" data-product-emoji="🎧">Add to cart</button>
+          </article>
+        </div>
+      </article>
+
+      <article class="shop-section" id="home-kitchen" data-search="lowest prices amazon extra cashback home kitchen">
+        <div class="section-heading">
+          <h2>Lowest prices on Amazon + Extra 15% cashback</h2>
+          <a href="category.html?section=home" aria-label="See more offers">›</a>
+        </div>
+        <div class="products">
+          <article class="product green">
+            <a class="product-details" href="category.html?section=product&amp;id=home-3"><span>Home &amp; kitchen · <span class="price" data-price-inr="699">₹699</span></span><img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="" loading="lazy"></a>
+            <button class="add-to-cart-button" type="button" data-cart-action="add" data-product-id="home-kitchen" data-product-name="Home & kitchen" data-product-price="699" data-product-emoji="🍳">Add to cart</button>
+          </article>
+          <article class="product yellow">
+            <a class="product-details" href="category.html?section=product&amp;id=home-4"><span>Daily essentials · <span class="price" data-price-inr="199">₹199</span></span><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&amp;fit=crop&amp;w=400&amp;q=80" alt="" loading="lazy"></a>
+            <button class="add-to-cart-button" type="button" data-cart-action="add" data-product-id="daily-essentials" data-product-name="Daily essentials" data-product-price="199" data-product-emoji="☕">Add to cart</button>
+          </article>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="back-to-top" href="#top">Back to top</a>
+    <div class="footer-content">
+      <section class="footer-column">
+        <h2 id="delivery">Delivery</h2>
+        <p><span>Delivering to</span> <span id="footer-delivery-location">Chennai 600119</span></p>
+        <a href="category.html?section=delivery">Update location</a>
+        <h2 id="language">Language</h2>
+        <p id="footer-locale-summary">English (EN) · India</p>
+      </section>
+
+      <section class="footer-column">
+        <h2 id="account">Your account</h2>
+        <a href="category.html?section=orders">Your orders</a>
+        <a href="category.html?section=cart">Your cart</a>
+        <h2 id="orders">Orders</h2>
+        <p>Check out today's featured deals above.</p>
+      </section>
+
+      <section class="footer-column">
+        <h2 id="cart">Shopping cart</h2>
+        <p>Your cart is ready for your next find.</p>
+        <a href="category.html?section=gift-cards">Continue shopping</a>
+        <h2 id="gift-cards">Gift cards</h2>
+        <a href="category.html?section=todays-deals">Explore featured deals</a>
+      </section>
+
+      <section class="footer-column">
+        <h2 id="customer-service">Help &amp; customer service</h2>
+        <a href="category.html?section=delivery">Delivery information</a>
+        <a href="category.html?section=customer-service">Explore more</a>
+        <h2 id="travel">More to explore</h2>
+        <a href="index.html">Shop the homepage</a>
+      </section>
+    </div>
+    <div class="footer-bottom">Amazon.in shopping page demo · Built with HTML, CSS and JavaScript</div>
+  </footer>
+  <div class="cart-feedback" id="cart-feedback" aria-live="polite"></div>
+</body>
+</html>
